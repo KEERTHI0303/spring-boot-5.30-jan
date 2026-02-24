@@ -1,0 +1,31 @@
+package com.example.Aravindh;
+
+import java.util.ArrayList;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class controller {
+	ArrayList<Integer> al;
+  controller(){
+	   al=new  ArrayList<Integer>();
+  al.add(90);
+  al.add(89);
+  al.add(88);}
+  @PutMapping("c/{index}")
+  void ch(@PathVariable int index) {
+	  al.remove(index);
+	  al.add(index, 45);
+	  System.out.println(al);
+  }
+  @GetMapping("/bn/{index}")
+  void ch2(@PathVariable int index) {
+	  al.remove(index);
+	  al.add(index, 45);
+	  System.out.println(al);
+  }
+}
